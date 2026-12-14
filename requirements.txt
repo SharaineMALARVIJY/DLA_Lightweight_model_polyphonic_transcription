@@ -4,3 +4,10 @@ basic-pitch
 onnxruntime
 pygame
 jupyterlab
+tensorflow==2.14.1
+librosa
+mirdata
+mir_eval
+soundfile
+apache-beam==2.60.0
+sox

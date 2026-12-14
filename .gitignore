@@ -9,9 +9,6 @@ venv/
 
 /validation_set_cache_*
 
-*.weights.h5
-/checkpoints/
-/logs/
 
 /.ipynb_checkpoints/
 .DS_Store

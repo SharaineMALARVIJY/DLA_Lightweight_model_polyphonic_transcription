@@ -126,3 +126,20 @@ Si la durée des fenêtres est modifiée, utiliser la même valeur de
 
 `duration` dans `prepare_datasets()` et `window_dimensions()`.
 
+## 4. Prétraitement en inférence (facultatif : spotify utilise Librosa)
+
+Le rééchantillonnage SoX, le découpage audio et la représentation spectrale sont communs à l’entraînement et à l’inférence. Pour l'inférence, on peut donc charger et découper l’audio avec les mêmes fonctions qu'à l'entraînement (nécessite SoX installé sur la machine faisant l'inférence). Note : le code spotify utilise Librosa (pas d'installation nécessaire, mais fonction différente de l'entraînement).
+
+```python
+from pathlib import Path
+
+from modules_pretraitement.audio import load_audio
+from modules_pretraitement.windowing import extract_audio_window
+
+# audio_path désigne le fichier à transcrire et model le modèle déjà chargé.
+audio = load_audio(Path(audio_path))
+window = extract_audio_window(audio, start=0, duration=2)
+predictions = model(window[None, ...], training=False)
+```
+
+`load_audio` renvoie un tableau mono `float32` à 22 050 Hz. `window[None, ...]` ajoute l’axe de lot. Utiliser une durée compatible avec l’entrée du modèle, qui calcule déjà la CQT et l’empilement harmonique. Cet exemple traite une seule fenêtre. Pour transcrire une prise complète, il faut parcourir le signal et assembler les prédictions des fenêtres.
